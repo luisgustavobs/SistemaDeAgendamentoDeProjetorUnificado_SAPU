@@ -1,12 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using SAPU.Domain.Interfaces;
 using SAPU.Infra.Data;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using SAPU.Infra.Data.Repositories;
 
 namespace SAPU.Infra;
 
@@ -17,6 +14,9 @@ public static class DepedencyInjection
     {
         services.AddDbContext<SAPUDbContext>(options => options.UseSqlServer(
             configuration.GetConnectionString("DefaultConnection")));
+
+        // Repositórios
+        services.AddScoped<IProfessorRepository, ProfessorRepository>();
 
         return services;
     }

@@ -10,4 +10,8 @@
     <ProjectReference Include="..\domian\SAPU.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="DTOS\" />
+  </ItemGroup>
+
 </Project>

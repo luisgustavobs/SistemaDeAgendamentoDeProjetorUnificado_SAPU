@@ -18,5 +18,13 @@ public class Professor
     {
     }
 
+    public Professor(string nome, string matricula)
+    {
+        Nome = nome;
+        Matricula = matricula;
+        DataCadastro = DateTime.Now;
+        Ativo = true;
+    }
+
 }
 
