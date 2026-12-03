@@ -9,4 +9,6 @@ public interface IProfessorService
     Task<ProfessorDTO> CadastrarAsync(ProfessorDTO dto);
     Task AtualizarAsync(ProfessorDTO dto);
     Task DesativarAsync(int idProfessor);
+    Task<List<ProfessorDTO>> ListarInativosAsync();
+    Task ReativarAsync(int idProfessor);
 }

@@ -14,6 +14,7 @@ public interface IProfessorRepository
     Task<bool> MatriculaExisteAsync(string matricula);
     Task AdicionarAsync(Professor professor);
     Task AtualizarAsync(Professor professor);
+    Task<List<Professor>> ListarInativosAsync();
 }
 
 

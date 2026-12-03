@@ -84,4 +84,18 @@ public class ProfessorService : IProfessorService
             Ativo = professor.Ativo
         };
     }
+    public async Task<List<ProfessorDTO>> ListarInativosAsync()
+    {
+        var professores = await _professorRepository.ListarInativosAsync();
+        return professores.Select(ParaDTO).ToList();
+    }
+
+    public async Task ReativarAsync(int idProfessor)
+    {
+        var professor = await _professorRepository.ObterPorIdAsync(idProfessor)
+            ?? throw new InvalidOperationException("Professor não encontrado.");
+
+        professor.Ativo = true;
+        await _professorRepository.AtualizarAsync(professor);
+    }
 }

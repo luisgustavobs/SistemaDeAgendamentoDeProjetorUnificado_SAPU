@@ -12,9 +12,13 @@ public class ProfessorController : Controller
         _service = service;
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(bool inativos = false)
     {
-        var professores = await _service.ListarAtivosAsync();
+        var professores = inativos
+            ? await _service.ListarInativosAsync()
+            : await _service.ListarAtivosAsync();
+
+        ViewBag.Inativos = inativos;
         return View(professores);
     }
     public IActionResult Cadastrar()
@@ -78,4 +82,5 @@ public class ProfessorController : Controller
         }
         return RedirectToAction(nameof(Index));
     }
+
 }

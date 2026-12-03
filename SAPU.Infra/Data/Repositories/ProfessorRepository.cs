@@ -48,4 +48,10 @@ public class ProfessorRepository : IProfessorRepository
         _context.Professores.Update(professor);
         await _context.SaveChangesAsync();
     }
+    public async Task<List<Professor>> ListarInativosAsync()
+    {
+        return await _context.Professores
+            .Where(p => !p.Ativo)
+            .ToListAsync();
+    }
 }

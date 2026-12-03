@@ -1,0 +1,50 @@
+﻿@model List<ProfessorDTO>
+
+<h2>Professores</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<a asp-action="Cadastrar" class="btn btn-primary mb-3">Novo professor</a>
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-sm @(ViewBag.Inativos ? "btn-outline-dark" : "btn-dark")">Ativos</a>
+    <a asp-action="Index" asp-route-inativos="true" class="btn btn-sm @(ViewBag.Inativos ? "btn-dark" : "btn-outline-dark")">Desativados</a>
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Matrícula</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var professor in Model)
+        {
+            <tr>
+                <td>@professor.Nome</td>
+                <td>@professor.Matricula</td>
+                <td>
+                    <a asp-action="Editar" asp-route-id="@professor.IdProfessor" class="btn btn-sm btn-secondary">Editar</a>
+                    <form asp-action="Desativar" asp-route-id="@professor.IdProfessor" method="post" class="d-inline">
+                        @if (ViewBag.Inativos)
+{
+    <form asp-action="Reativar" asp-route-id="@professor.IdProfessor" method="post" class="d-inline">
+        <button type="submit" class="btn btn-sm btn-success">Reativar</button>
+    </form>
+}
+else
+{
+    <a asp-action="Editar" asp-route-id="@professor.IdProfessor" class="btn btn-sm btn-secondary">Editar</a>
+    <form asp-action="Desativar" asp-route-id="@professor.IdProfessor" method="post" class="d-inline">
+        <button type="submit" class="btn btn-sm btn-danger">Desativar</button>
+    </form>
+}
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
