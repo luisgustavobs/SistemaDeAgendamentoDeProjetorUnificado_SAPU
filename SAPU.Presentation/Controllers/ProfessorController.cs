@@ -74,7 +74,7 @@ public class ProfessorController : Controller
         }
         catch (InvalidOperationException ex)
         {
-           TempData["ErrorMessage"] = ex.Message;
+           TempData["Error"] = ex.Message;
         }
         return RedirectToAction(nameof(Index));
     }
