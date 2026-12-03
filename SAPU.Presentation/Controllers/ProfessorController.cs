@@ -5,7 +5,6 @@ using SAPU.Appliacation.DTOS;
 namespace SAPU.Presentation.Controllers;
 public class ProfessorController : Controller
 {
-    // construtor
     private readonly IProfessorService _service;
 
     public ProfessorController(IProfessorService service)
@@ -37,11 +36,7 @@ public class ProfessorController : Controller
             ModelState.AddModelError(string.Empty, ex.Message);
             return View(dto);
         }
-        catch (Exception ex)
-        {
-            ModelState.AddModelError(string.Empty, ex.Message);
-            return View(dto);
-        }
+     
     }
 
     public async Task<IActionResult> Editar(int id)
@@ -56,7 +51,7 @@ public class ProfessorController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> EditarFormulario(ProfessorDTO dto)
+    public async Task<IActionResult> Editar(ProfessorDTO dto)
     {
         try
         {
