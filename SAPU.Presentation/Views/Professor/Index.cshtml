@@ -26,23 +26,20 @@
             <tr>
                 <td>@professor.Nome</td>
                 <td>@professor.Matricula</td>
-                <td>
-                    <a asp-action="Editar" asp-route-id="@professor.IdProfessor" class="btn btn-sm btn-secondary">Editar</a>
-                    <form asp-action="Desativar" asp-route-id="@professor.IdProfessor" method="post" class="d-inline">
-                        @if (ViewBag.Inativos)
-{
-    <form asp-action="Reativar" asp-route-id="@professor.IdProfessor" method="post" class="d-inline">
-        <button type="submit" class="btn btn-sm btn-success">Reativar</button>
-    </form>
-}
-else
-{
-    <a asp-action="Editar" asp-route-id="@professor.IdProfessor" class="btn btn-sm btn-secondary">Editar</a>
-    <form asp-action="Desativar" asp-route-id="@professor.IdProfessor" method="post" class="d-inline">
-        <button type="submit" class="btn btn-sm btn-danger">Desativar</button>
-    </form>
-}
-                    </form>
+                 <td>
+                    @if (ViewBag.Inativos)
+                    {
+                        <form asp-action="Reativar" asp-route-id="@professor.IdProfessor" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-success">Reativar</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-action="Editar" asp-route-id="@professor.IdProfessor" class="btn btn-sm btn-secondary">Editar</a>
+                        <form asp-action="Desativar" asp-route-id="@professor.IdProfessor" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger">Desativar</button>
+                        </form>
+                    }
                 </td>
             </tr>
         }

@@ -82,5 +82,19 @@ public class ProfessorController : Controller
         }
         return RedirectToAction(nameof(Index));
     }
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Reativar(int id)
+    {
+        try
+        {
+            await _service.ReativarAsync(id);
+        }
+        catch (InvalidOperationException ex)
+        {
+            TempData["Error"] = ex.Message;
+        }
+        return RedirectToAction(nameof(Index), new { inativos = true });
+    }
 
 }
