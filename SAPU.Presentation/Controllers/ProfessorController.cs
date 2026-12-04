@@ -97,4 +97,23 @@ public class ProfessorController : Controller
         return RedirectToAction(nameof(Index), new { inativos = true });
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Sincronizar()
+    {
+        try
+        {
+            var r = await _service.SincronizarAsync();
+            TempData["Sucesso"] =
+                $"Sincronizado: {r.Cadastrados} cadastrados, {r.Atualizados} atualizados, " +
+                $"{r.Reativados} reativados, {r.Desativados} desativados.";
+        }
+        catch (HttpRequestException)
+        {
+            TempData["Error"] = "Não foi possível conectar ao sistema da instituição.";
+        }
+
+        return RedirectToAction(nameof(Index));
+    }
+
 }

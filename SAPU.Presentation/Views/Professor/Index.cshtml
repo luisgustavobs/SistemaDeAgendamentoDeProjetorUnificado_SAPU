@@ -6,6 +6,14 @@
 {
     <div class="alert alert-danger">@TempData["Error"]</div>
 }
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success">@TempData["Sucesso"]</div>
+}
+
+<form asp-action="Sincronizar" method="post" class="d-inline">
+    <button type="submit" class="btn btn-outline-primary mb-3">Sincronizar com a instituição</button>
+</form>
 
 <a asp-action="Cadastrar" class="btn btn-primary mb-3">Novo professor</a>
 <div class="mb-3">

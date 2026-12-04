@@ -8,10 +8,12 @@ namespace SAPU.Appliacation.Services;
 public class ProfessorService : IProfessorService
 {
     private readonly IProfessorRepository _professorRepository;
+    private readonly IInstituicaoClient _instituicaoClient;
 
-    public ProfessorService(IProfessorRepository professorRepository)
+    public ProfessorService(IProfessorRepository professorRepository, IInstituicaoClient instituicaoClient)
     {
         _professorRepository = professorRepository;
+        _instituicaoClient = instituicaoClient;
     }
 
     public async Task<ProfessorDTO?> ObterPorIdAsync(int idProfessor)
@@ -97,5 +99,47 @@ public class ProfessorService : IProfessorService
 
         professor.Ativo = true;
         await _professorRepository.AtualizarAsync(professor);
+    }
+    public async Task<SincronizacaoResultadoDTO> SincronizarAsync()
+    {
+        var professoresInstituicao = await _instituicaoClient.ListarProfessoresAsync();
+        var resultado = new SincronizacaoResultadoDTO();
+
+        foreach (var externo in professoresInstituicao)
+        {
+            var professor = await _professorRepository.ObterPorMatriculaAsync(externo.Matricula);
+
+            if (professor == null)
+            {
+                if (!externo.Ativo)
+                    continue; // não importa quem já saiu da instituição
+
+                await _professorRepository.AdicionarAsync(new Professor(externo.Nome, externo.Matricula));
+                resultado.Cadastrados++;
+                continue;
+            }
+
+            var mudou = false;
+
+            if (professor.Nome != externo.Nome)
+            {
+                professor.Nome = externo.Nome;
+                resultado.Atualizados++;
+                mudou = true;
+            }
+
+            if (professor.Ativo != externo.Ativo)
+            {
+                professor.Ativo = externo.Ativo;
+                if (externo.Ativo) resultado.Reativados++;
+                else resultado.Desativados++;
+                mudou = true;
+            }
+
+            if (mudou)
+                await _professorRepository.AtualizarAsync(professor);
+        }
+
+        return resultado;
     }
 }

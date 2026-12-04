@@ -1,9 +1,13 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using SAPU.Appliacation.Interfaces;
 using SAPU.Domain.Interfaces;
 using SAPU.Infra.Data;
 using SAPU.Infra.Data.Repositories;
+using SAPU.Infra.Integracoes;
+using SAPU.Appliacation.Interfaces;
+using SAPU.Infra.Integracoes;
 
 namespace SAPU.Infra;
 
@@ -17,6 +21,7 @@ public static class DepedencyInjection
 
         // Repositórios
         services.AddScoped<IProfessorRepository, ProfessorRepository>();
+        services.AddHttpClient<IInstituicaoClient, InstituicaoClient>(client => client.BaseAddress = new Uri(configuration["Instituicao:BaseUrl"]!));
 
         return services;
     }
