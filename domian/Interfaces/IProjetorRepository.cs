@@ -12,6 +12,7 @@ public interface IProjetorRepository
     Task<Projetor?> ObterPorIdAsync(int idProjetor);
     Task<Projetor?> ObterPorNumeroAsync(int numero);
     Task<List<Projetor>> ListarAtivosAsync();
+    Task<List<Projetor>> ListarInativosAsync();
     Task<List<Projetor>> ListarPorEstadoAsync(Estado estado);
     Task<bool> NumeroExisteAsync(int numero);
     Task AdicionarAsync(Projetor projetor);

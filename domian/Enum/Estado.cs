@@ -1,10 +1,10 @@
-﻿
-namespace SAPU.Domain.Enum
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace SAPU.Domain.Enum;
+
+public enum Estado
 {
-    public enum Estado
-    {
-        Disponivel = 1,
-        Indisponivel = 2,
-        EmManutencao = 3
-    }
+    [Display(Name = "Disponível")] Disponivel = 1,
+    [Display(Name = "Emprestado")] Indisponivel = 2,
+    [Display(Name = "Em manutenção")] EmManutencao = 3
 }
