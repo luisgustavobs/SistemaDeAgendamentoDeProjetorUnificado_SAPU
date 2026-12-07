@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SAPU.Appliacation.DTOS;
 
-public class ProfessorInstituicaoDTO
+public class ProfessorEntradaDTO
 {
     public string Matricula { get; set; } = string.Empty;
     public string Nome { get; set; } = string.Empty;

@@ -6,8 +6,6 @@ using SAPU.Domain.Interfaces;
 using SAPU.Infra.Data;
 using SAPU.Infra.Data.Repositories;
 using SAPU.Infra.Integracoes;
-using SAPU.Appliacation.Interfaces;
-using SAPU.Infra.Integracoes;
 
 namespace SAPU.Infra;
 
@@ -19,7 +17,6 @@ public static class DepedencyInjection
         services.AddDbContext<SAPUDbContext>(options => options.UseSqlServer(
             configuration.GetConnectionString("DefaultConnection")));
 
-        // Repositórios
         services.AddScoped<IProfessorRepository, ProfessorRepository>();
         services.AddHttpClient<IInstituicaoClient, InstituicaoClient>(client => client.BaseAddress = new Uri(configuration["Instituicao:BaseUrl"]!));
 

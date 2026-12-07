@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 namespace SAPU.Appliacation.DTOS;
 
-public class SincronizacaoResultadoDTO
+public class SincronizacaoApiDTO
 {
     public int Cadastrados { get; set; }
     public int Atualizados { get; set; }

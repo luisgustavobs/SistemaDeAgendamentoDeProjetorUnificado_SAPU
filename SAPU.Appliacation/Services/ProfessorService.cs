@@ -100,10 +100,10 @@ public class ProfessorService : IProfessorService
         professor.Ativo = true;
         await _professorRepository.AtualizarAsync(professor);
     }
-    public async Task<SincronizacaoResultadoDTO> SincronizarAsync()
+    public async Task<SincronizacaoApiDTO> SincronizarAsync()
     {
         var professoresInstituicao = await _instituicaoClient.ListarProfessoresAsync();
-        var resultado = new SincronizacaoResultadoDTO();
+        var resultado = new SincronizacaoApiDTO();
 
         foreach (var externo in professoresInstituicao)
         {

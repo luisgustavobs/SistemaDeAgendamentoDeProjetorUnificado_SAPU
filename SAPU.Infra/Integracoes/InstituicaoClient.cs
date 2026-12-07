@@ -18,11 +18,11 @@ public class InstituicaoClient : IInstituicaoClient
         _httpClient = httpClient;
     }
 
-    public async Task<List<ProfessorInstituicaoDTO>> ListarProfessoresAsync()
+    public async Task<List<ProfessorEntradaDTO>> ListarProfessoresAsync()
     {
         var professores = await _httpClient
-            .GetFromJsonAsync<List<ProfessorInstituicaoDTO>>("api/professores");
+            .GetFromJsonAsync<List<ProfessorEntradaDTO>>("api/professores");
 
-        return professores ?? new List<ProfessorInstituicaoDTO>();
+        return professores ?? new List<ProfessorEntradaDTO>();
     }
 }

@@ -9,5 +9,5 @@ namespace SAPU.Appliacation.Interfaces;
 
 public interface IInstituicaoClient
 {
-    Task<List<ProfessorInstituicaoDTO>> ListarProfessoresAsync();
+    Task<List<ProfessorEntradaDTO>> ListarProfessoresAsync();
 }
