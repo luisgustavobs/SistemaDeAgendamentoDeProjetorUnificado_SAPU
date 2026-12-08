@@ -16,7 +16,7 @@ public static class DepedencyInjection
     {
         services.AddDbContext<SAPUDbContext>(options => options.UseSqlServer(
             configuration.GetConnectionString("DefaultConnection")));
-
+        services.AddScoped<IProjetorRepository, ProjetorRepository>();
         services.AddScoped<IProfessorRepository, ProfessorRepository>();
         services.AddHttpClient<IInstituicaoClient, InstituicaoClient>(client => client.BaseAddress = new Uri(configuration["Instituicao:BaseUrl"]!));
 
