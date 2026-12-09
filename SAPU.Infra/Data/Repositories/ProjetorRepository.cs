@@ -18,6 +18,11 @@ public class ProjetorRepository : IProjetorRepository
     {
         return await _context.Projetores.FindAsync(idProjetor);
     }
+    public async Task<int> ContarDisponiveisParaAgendamentoAsync()
+    {
+        return await _context.Projetores
+            .CountAsync(p => p.Ativo && p.Estado != Estado.EmManutencao);
+    }
 
     public async Task<Projetor?> ObterPorNumeroAsync(int numero)
     {
