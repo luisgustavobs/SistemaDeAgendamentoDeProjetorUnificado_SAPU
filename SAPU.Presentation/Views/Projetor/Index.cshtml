@@ -1,0 +1,75 @@
+﻿@model List<ProjetorDTO>
+
+<h2>Projetores</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<a asp-action="Cadastrar" class="btn btn-primary mb-3">Novo projetor</a>
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-sm @(ViewBag.Inativos ? "btn-outline-dark" : "btn-dark")">Ativos</a>
+    <a asp-action="Index" asp-route-inativos="true" class="btn btn-sm @(ViewBag.Inativos ? "btn-dark" : "btn-outline-dark")">Desativados</a>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Número</th>
+            <th>Tipo</th>
+            <th>Estado</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var projetor in Model)
+        {
+            var corEstado = projetor.Estado switch
+            {
+                Estado.Disponivel => "bg-success",
+                Estado.Indisponivel => "bg-warning text-dark",
+                _ => "bg-secondary"
+            };
+
+            <tr>
+                <td>@projetor.Numero</td>
+                <td>@projetor.Tipo.NomeExibicao()</td>
+                <td><span class="badge @corEstado">@projetor.Estado.NomeExibicao()</span></td>
+                <td>
+                    @if (ViewBag.Inativos)
+                    {
+                        <form asp-action="Reativar" asp-route-id="@projetor.IdProjetor" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-success">Reativar</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-action="Editar" asp-route-id="@projetor.IdProjetor" class="btn btn-sm btn-secondary">Editar</a>
+
+                        @if (projetor.Estado == Estado.Disponivel)
+                        {
+                            <form asp-action="EnviarParaManutencao" asp-route-id="@projetor.IdProjetor" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">Manutenção</button>
+                            </form>
+                        }
+                        else if (projetor.Estado == Estado.EmManutencao)
+                        {
+                            <form asp-action="LiberarDaManutencao" asp-route-id="@projetor.IdProjetor" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-success">Liberar</button>
+                            </form>
+                        }
+
+                        <form asp-action="Desativar" asp-route-id="@projetor.IdProjetor" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Deseja desativar o projetor @projetor.Numero?')">
+                                Desativar
+                            </button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

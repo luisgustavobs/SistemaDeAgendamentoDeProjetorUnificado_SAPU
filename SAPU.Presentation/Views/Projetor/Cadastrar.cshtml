@@ -1,0 +1,20 @@
+﻿@model ProjetorDTO
+
+<h2>Novo projetor</h2>
+
+<form asp-action="Cadastrar" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Numero" class="form-label">Número</label>
+        <input asp-for="Numero" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Tipo" class="form-label">Tipo</label>
+        <select asp-for="Tipo" asp-items="Html.GetEnumSelectList<TipoProjetor>()" class="form-select"></select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</form>
