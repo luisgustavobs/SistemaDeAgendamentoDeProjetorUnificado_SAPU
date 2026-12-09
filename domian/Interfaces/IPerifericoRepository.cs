@@ -14,5 +14,6 @@ public interface IPerifericoRepository
     Task<List<Periferico>> ListarPorTipoEEstadoAsync(TipoPerifericos tipo, Estado estado);
     Task<bool> NumeroExisteAsync(TipoPerifericos tipo, int numero);
     Task AdicionarAsync(Periferico periferico);
+    Task<List<Periferico>> ListarInativosAsync();
     Task AtualizarAsync(Periferico periferico);
 }

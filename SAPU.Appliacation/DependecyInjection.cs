@@ -10,6 +10,7 @@ public static class DependencyInjection
     {
         services.AddScoped<IProfessorService, ProfessorService>();
         services.AddScoped<IProjetorService, ProjetorService>();
+        services.AddScoped<IPerifericoService, PerifericoService>();
 
         return services;
     }

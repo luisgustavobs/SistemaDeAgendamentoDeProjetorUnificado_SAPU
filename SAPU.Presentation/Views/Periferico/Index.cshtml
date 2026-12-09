@@ -1,0 +1,75 @@
+﻿@model List<PerifericoDTO>
+
+<h2>Periféricos</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<a asp-action="Cadastrar" class="btn btn-primary mb-3">Novo periférico</a>
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-sm @(ViewBag.Inativos ? "btn-outline-dark" : "btn-dark")">Ativos</a>
+    <a asp-action="Index" asp-route-inativos="true" class="btn btn-sm @(ViewBag.Inativos ? "btn-dark" : "btn-outline-dark")">Desativados</a>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tipo</th>
+            <th>Número</th>
+            <th>Estado</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var periferico in Model)
+        {
+            var corEstado = periferico.Estado switch
+            {
+                Estado.Disponivel => "bg-success",
+                Estado.Indisponivel => "bg-warning text-dark",
+                _ => "bg-secondary"
+            };
+
+            <tr>
+                <td>@periferico.Tipo.NomeExibicao()</td>
+                <td>@periferico.Numero</td>
+                <td><span class="badge @corEstado">@periferico.Estado.NomeExibicao()</span></td>
+                <td>
+                    @if (ViewBag.Inativos)
+                    {
+                        <form asp-action="Reativar" asp-route-id="@periferico.IdPeriferico" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-success">Reativar</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-action="Editar" asp-route-id="@periferico.IdPeriferico" class="btn btn-sm btn-secondary">Editar</a>
+
+                        @if (periferico.Estado == Estado.Disponivel)
+                        {
+                            <form asp-action="EnviarParaManutencao" asp-route-id="@periferico.IdPeriferico" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">Manutenção</button>
+                            </form>
+                        }
+                        else if (periferico.Estado == Estado.EmManutencao)
+                        {
+                            <form asp-action="LiberarDaManutencao" asp-route-id="@periferico.IdPeriferico" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-success">Liberar</button>
+                            </form>
+                        }
+
+                        <form asp-action="Desativar" asp-route-id="@periferico.IdPeriferico" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Deseja desativar @periferico.Tipo.NomeExibicao() @periferico.Numero?')">
+                                Desativar
+                            </button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

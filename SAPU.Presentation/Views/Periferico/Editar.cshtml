@@ -1,0 +1,22 @@
+﻿@model PerifericoDTO
+
+<h2>Editar periférico</h2>
+
+<form asp-action="Editar" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input type="hidden" asp-for="IdPeriferico" />
+
+    <div class="mb-3">
+        <label asp-for="Tipo" class="form-label">Tipo</label>
+        <select asp-for="Tipo" asp-items="Html.GetEnumSelectList<TipoPerifericos>()" class="form-select"></select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Numero" class="form-label">Número</label>
+        <input asp-for="Numero" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</form>
