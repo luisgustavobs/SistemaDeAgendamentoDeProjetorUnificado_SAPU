@@ -30,9 +30,6 @@ namespace SAPU.Infra.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdAgendamento"));
 
-                    b.Property<bool>("Ativo")
-                        .HasColumnType("bit");
-
                     b.Property<DateTime>("DataCadastro")
                         .HasColumnType("datetime2");
 
@@ -43,6 +40,9 @@ namespace SAPU.Infra.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<int>("IdProfessor")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
                         .HasColumnType("int");
 
                     b.HasKey("IdAgendamento");
@@ -69,11 +69,11 @@ namespace SAPU.Infra.Migrations
                     b.Property<int>("Dia")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("HoraFim")
-                        .HasColumnType("datetime2");
+                    b.Property<TimeOnly>("HoraFim")
+                        .HasColumnType("time");
 
-                    b.Property<DateTime>("HoraInicio")
-                        .HasColumnType("datetime2");
+                    b.Property<TimeOnly>("HoraInicio")
+                        .HasColumnType("time");
 
                     b.Property<int>("IdAgendamento")
                         .HasColumnType("int");
@@ -188,7 +188,7 @@ namespace SAPU.Infra.Migrations
                     b.Property<DateTime>("HorarioRetirada")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("IdAgendamento")
+                    b.Property<int?>("IdAgendamento")
                         .HasColumnType("int");
 
                     b.Property<int>("IdProfessor")
@@ -268,8 +268,7 @@ namespace SAPU.Infra.Migrations
                     b.HasOne("SAPU.Domain.Agendamento", "Agendamento")
                         .WithMany("Registros")
                         .HasForeignKey("IdAgendamento")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("SAPU.Domain.Professor", "Professor")
                         .WithMany("Registros")

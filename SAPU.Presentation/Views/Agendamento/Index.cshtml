@@ -1,0 +1,67 @@
+﻿@model List<AgendamentoDTO>
+
+<h2>Agendamentos</h2>
+<p class="text-muted">Quinzena atual: @ViewBag.Quinzena</p>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (TempData["Aviso"] != null)
+{
+    <div class="alert alert-warning">@TempData["Aviso"]</div>
+}
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success">@TempData["Sucesso"]</div>
+}
+
+<a asp-action="Novo" class="btn btn-primary mb-3">Novo agendamento</a>
+
+@if (!Model.Any())
+{
+    <p>Nenhum agendamento nesta quinzena.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Professor</th>
+                <th>Dias e horários</th>
+                <th>Situação</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var agendamento in Model)
+            {
+                var dias = string.Join(", ", agendamento.Dias.Select(d =>
+                    $"{d.Dia.NomePtBr()} {d.HoraInicio:HH:mm}–{d.HoraFim:HH:mm}"));
+
+                <tr>
+                    <td>@agendamento.NomeProfessor</td>
+                    <td>@dias</td>
+                    <td>
+                        @if (agendamento.Status == StatusAgendamento.Confirmado)
+                        {
+                            <span class="badge bg-success">Confirmado</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Lista de espera (nº @agendamento.PosicaoEspera)</span>
+                        }
+                    </td>
+                    <td>
+                        <form asp-action="Cancelar" asp-route-id="@agendamento.IdAgendamento" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Deseja cancelar o agendamento de @agendamento.NomeProfessor?')">
+                                Cancelar
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
