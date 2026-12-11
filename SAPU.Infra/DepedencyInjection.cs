@@ -18,6 +18,7 @@ public static class DepedencyInjection
             configuration.GetConnectionString("DefaultConnection")));
         services.AddScoped<IProjetorRepository, ProjetorRepository>();
         services.AddScoped<IProfessorRepository, ProfessorRepository>();
+        services.AddScoped<IRegistroRepository, RegistroRepository>();
         services.AddScoped<IPerifericoRepository, PerifericoRepository>();
         services.AddScoped<IAgendamentoRepository, AgendamentoRepository>();
         services.AddHttpClient<IInstituicaoClient, InstituicaoClient>(client => client.BaseAddress = new Uri(configuration["Instituicao:BaseUrl"]!));

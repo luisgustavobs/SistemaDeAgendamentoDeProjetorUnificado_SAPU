@@ -1,0 +1,101 @@
+﻿@model List<RegistroDTO>
+@{
+    var reservas = (List<ReservaDoDiaDTO>)ViewBag.Reservas;
+}
+
+<h2>Retiradas e devoluções</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success">@TempData["Sucesso"]</div>
+}
+
+<a asp-action="Retirar" class="btn btn-outline-primary mb-4">Retirada avulsa</a>
+
+<h4>Reservas de hoje</h4>
+@if (!reservas.Any())
+{
+    <p class="text-muted">Nenhuma reserva para hoje.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Horário</th>
+                <th>Professor</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var reserva in reservas)
+            {
+                <tr>
+                    <td>@reserva.HoraInicio.ToString("HH:mm") – @reserva.HoraFim.ToString("HH:mm")</td>
+                    <td>@reserva.NomeProfessor</td>
+                    <td>
+                        @if (reserva.JaRetirado)
+                        {
+                            <span class="badge bg-secondary">Retirado</span>
+                        }
+                        else
+                        {
+                            <a asp-action="Retirar" asp-route-idAgendamento="@reserva.IdAgendamento" class="btn btn-sm btn-primary">Registrar retirada</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h4 class="mt-4">Em uso</h4>
+@if (!Model.Any())
+{
+    <p class="text-muted">Nenhum equipamento emprestado no momento.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Projetor</th>
+                <th>Professor</th>
+                <th>Sala</th>
+                <th>Periféricos</th>
+                <th>Retirada</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var registro in Model)
+            {
+                <tr>
+                    <td>
+                        @registro.NumeroProjetor
+                        @if (registro.Avulso)
+                        {
+                            <span class="badge bg-info text-dark">Avulso</span>
+                        }
+                    </td>
+                    <td>@registro.NomeProfessor</td>
+                    <td>@registro.Sala</td>
+                    <td>@(registro.Perifericos.Any() ? string.Join(", ", registro.Perifericos) : "—")</td>
+                    <td>@registro.HorarioRetirada.ToString("HH:mm")</td>
+                    <td>
+                        <form asp-action="Devolver" asp-route-id="@registro.IdRegistro" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-success"
+                                    onclick="return confirm('Confirmar a devolução do projetor @registro.NumeroProjetor?')">
+                                Devolver
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

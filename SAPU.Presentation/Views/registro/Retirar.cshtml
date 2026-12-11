@@ -1,0 +1,75 @@
+﻿@model RetiradaDTO
+@{
+    var reserva = ViewBag.Reserva as ReservaDoDiaDTO;
+    var perifericos = (List<PerifericoDTO>)ViewBag.Perifericos;
+}
+
+<h2>@(Model.IdAgendamento == null ? "Retirada avulsa" : "Retirada agendada")</h2>
+
+<form asp-action="Retirar" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    @if (ViewBag.AvisoReserva != null)
+    {
+        <div class="alert alert-warning">
+            @ViewBag.AvisoReserva
+            <div class="form-check mt-2">
+                <input asp-for="ConfirmarMesmoAssim" class="form-check-input" />
+                <label asp-for="ConfirmarMesmoAssim" class="form-check-label">Estou ciente e quero registrar mesmo assim</label>
+            </div>
+        </div>
+    }
+
+    <input type="hidden" asp-for="IdAgendamento" />
+
+    @if (reserva != null)
+    {
+        <p>
+            <strong>Professor:</strong> @reserva.NomeProfessor
+            (@reserva.HoraInicio.ToString("HH:mm") – @reserva.HoraFim.ToString("HH:mm"))
+        </p>
+    }
+    else
+    {
+        <div class="mb-3">
+            <label asp-for="IdProfessor" class="form-label">Professor</label>
+            <select asp-for="IdProfessor" asp-items="(SelectList)ViewBag.Professores" class="form-select">
+                <option value="">Selecione...</option>
+            </select>
+        </div>
+    }
+
+    <div class="mb-3">
+        <label asp-for="IdProjetor" class="form-label">Projetor</label>
+        <select asp-for="IdProjetor" asp-items="(SelectList)ViewBag.Projetores" class="form-select">
+            <option value="">Selecione...</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Sala" class="form-label">Sala</label>
+        <input asp-for="Sala" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Periféricos</label>
+        @if (!perifericos.Any())
+        {
+            <p class="text-muted">Nenhum periférico disponível.</p>
+        }
+        @foreach (var periferico in perifericos)
+        {
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="IdsPerifericos"
+                       value="@periferico.IdPeriferico" id="per-@periferico.IdPeriferico"
+                       checked="@Model.IdsPerifericos.Contains(periferico.IdPeriferico)" />
+                <label class="form-check-label" for="per-@periferico.IdPeriferico">
+                    @periferico.Tipo.NomeExibicao() @periferico.Numero
+                </label>
+            </div>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Registrar retirada</button>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</form>

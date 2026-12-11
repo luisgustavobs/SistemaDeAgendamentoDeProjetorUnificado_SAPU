@@ -55,4 +55,21 @@ public class Projetor
     {
         Ativo = true;
     }
+    public void Emprestar()
+    {
+        if (!Ativo)
+            throw new InvalidOperationException($"O projetor {Numero} está desativado.");
+        if (Estado != Estado.Disponivel)
+            throw new InvalidOperationException($"O projetor {Numero} não está disponível.");
+
+        Estado = Estado.Indisponivel;
+    }
+
+    public void ReceberDevolucao()
+    {
+        if (Estado != Estado.Indisponivel)
+            throw new InvalidOperationException($"O projetor {Numero} não está emprestado.");
+
+        Estado = Estado.Disponivel;
+    }
 }
